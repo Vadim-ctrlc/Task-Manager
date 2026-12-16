@@ -5,11 +5,10 @@ services:
       dockerfile: root/Dockerfile
     ports:
       - "8000:8000"
-    env_file:
-      - root/.env
     environment:
       DATABASE_URL: sqlite+aiosqlite:////data/tasks.db
       REPLY_SERVICE_URL: http://reply:8001
+      ALLOWED_ORIGINS: '["http://localhost:5173", "http://127.0.0.1:5173"]'
     volumes:
       - sqlite_data:/data
     depends_on:
@@ -31,3 +30,4 @@ services:
 
 volumes:
   sqlite_data:
+
