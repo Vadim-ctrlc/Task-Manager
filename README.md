@@ -80,7 +80,7 @@
 1. Клонируйте репозиторий:
 
 ```bash
-git clone <https://github.com/Vadim-ctrlc/Task-Manager>
+git clone https://github.com/Vadim-ctrlc/Task-Manager
 cd task-manager
 ```
 
