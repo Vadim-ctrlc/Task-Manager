@@ -81,7 +81,7 @@
 
 ```bash
 git clone https://github.com/Vadim-ctrlc/Task-Manager.git
-cd task-manager
+cd Task-Manager
 ```
 
 2. Соберите и запустите сервисы:
