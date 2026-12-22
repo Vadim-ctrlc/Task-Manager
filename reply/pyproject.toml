@@ -1,0 +1,16 @@
+[project]
+name = "reply"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.164.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.14.3",
+    "shared",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv.sources]
+shared = { workspace = true }

@@ -1,0 +1,31 @@
+services:
+  root:
+    build:
+      context: .
+      dockerfile: root/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////data/tasks.db
+      REPLY_SERVICE_URL: http://reply:8001
+      ALLOWED_ORIGINS: '["http://localhost:5173", "http://127.0.0.1:5173"]'
+      RABBITMQ_URL: amqp://task_manager:task_manager_password@rabbitmq:5672/
+    volumes:
+      - sqlite_data:/data
+
+  reply:
+    build:
+      context: .
+      dockerfile: reply/Dockerfile
+    ports:
+      - "8001:8001"
+
+  front:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+
+volumes:
+  sqlite_data:
